@@ -1,0 +1,74 @@
+/*
+ * DeBlaca default theme — the brand layer.
+ *
+ * Components reference only these CSS variables (never hard-coded colors), so any
+ * product can re-skin the whole library by overriding them in its own :root.
+ * Example: Daily Deals keeps its orange by setting `--primary: 24 95% 53%`.
+ *
+ * Values are HSL channels (no hsl() wrapper) so Tailwind can compose alpha:
+ * `hsl(var(--primary) / 0.5)`.
+ */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+
+  /* DeBlaca navy */
+  --primary: 213 57% 24%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222 47% 11%;
+
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+
+  /* DeBlaca green — CTAs / accents */
+  --accent: 152 47% 38%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 213 57% 24%;
+
+  --radius: 0.375rem;
+}
+
+.dark {
+  --background: 222 47% 7%;
+  --foreground: 210 40% 98%;
+
+  --card: 222 47% 9%;
+  --card-foreground: 210 40% 98%;
+
+  --popover: 222 47% 9%;
+  --popover-foreground: 210 40% 98%;
+
+  /* Lift navy for contrast on dark surfaces */
+  --primary: 211 70% 62%;
+  --primary-foreground: 222 47% 11%;
+
+  --secondary: 217 33% 18%;
+  --secondary-foreground: 210 40% 98%;
+
+  --muted: 217 33% 18%;
+  --muted-foreground: 215 20% 65%;
+
+  --accent: 152 45% 50%;
+  --accent-foreground: 222 47% 11%;
+
+  --destructive: 0 63% 45%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 217 33% 20%;
+  --input: 217 33% 20%;
+  --ring: 211 70% 62%;
+}

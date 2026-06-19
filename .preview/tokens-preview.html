@@ -1,0 +1,117 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  :root{
+    --background:0 0% 100%; --foreground:222 47% 11%;
+    --card:0 0% 100%; --card-foreground:222 47% 11%;
+    --primary:213 57% 24%; --primary-foreground:0 0% 100%;
+    --secondary:210 40% 96%; --secondary-foreground:222 47% 11%;
+    --muted:210 40% 96%; --muted-foreground:215 16% 47%;
+    --accent:152 47% 38%; --accent-foreground:0 0% 100%;
+    --destructive:0 84% 60%; --destructive-foreground:0 0% 100%;
+    --border:214 32% 91%; --input:214 32% 91%; --ring:213 57% 24%;
+    --radius:0.5rem;
+  }
+  .dark{
+    --background:222 47% 7%; --foreground:210 40% 98%;
+    --card:222 47% 9%; --card-foreground:210 40% 98%;
+    --primary:211 70% 62%; --primary-foreground:222 47% 11%;
+    --secondary:217 33% 18%; --secondary-foreground:210 40% 98%;
+    --muted:217 33% 18%; --muted-foreground:215 20% 65%;
+    --accent:152 45% 50%; --accent-foreground:222 47% 11%;
+    --destructive:0 63% 45%; --destructive-foreground:210 40% 98%;
+    --border:217 33% 20%; --input:217 33% 20%; --ring:211 70% 62%;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif;background:#eef1f5;padding:28px;color:hsl(222 47% 11%)}
+  h1{font-size:20px;margin-bottom:4px}
+  .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+  .panel{padding:22px;border-radius:14px;margin-bottom:22px;background:hsl(var(--background));color:hsl(var(--foreground));border:1px solid hsl(var(--border))}
+  .panel h2{font-size:15px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .sw{border:1px solid hsl(var(--border));border-radius:8px;overflow:hidden}
+  .chip{height:68px;display:flex;align-items:flex-end;padding:8px;font-size:12px;font-weight:600}
+  .meta{background:hsl(var(--card));color:hsl(var(--muted-foreground));font-family:ui-monospace,monospace;font-size:10px;padding:5px 8px}
+  .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+  .btn{padding:9px 16px;font-size:13px;font-weight:600;border:none;cursor:pointer;border-radius:var(--radius)}
+  .btn-primary{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+  .btn-accent{background:hsl(var(--accent));color:hsl(var(--accent-foreground))}
+  .btn-outline{background:transparent;color:hsl(var(--foreground));border:1px solid hsl(var(--border))}
+  .btn-ghost{background:transparent;color:hsl(var(--foreground))}
+  .btn-destructive{background:hsl(var(--destructive));color:hsl(var(--destructive-foreground))}
+  .card{border:1px solid hsl(var(--border));border-radius:var(--radius);padding:16px;max-width:300px;background:hsl(var(--card));color:hsl(var(--card-foreground))}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600}
+  .input{width:100%;padding:8px 11px;border:1px solid hsl(var(--input));border-radius:var(--radius);background:hsl(var(--background));color:hsl(var(--foreground));font-size:13px;margin-top:10px}
+  .radii{display:flex;gap:12px;margin-top:6px}
+  .radii div{width:60px;height:60px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));display:flex;align-items:center;justify-content:center;font-size:11px}
+</style>
+</head>
+<body>
+  <h1>@deblaca/ui — proposed default theme</h1>
+  <div class="sub">DeBlaca navy primary + green accent · derived from the corporate identity · every value is an overridable CSS variable</div>
+
+  <div class="panel" id="lightPanel">
+    <h2>Light theme</h2>
+    <div class="grid" id="lightGrid"></div>
+    <div class="row">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-accent">Accent CTA</button>
+      <button class="btn btn-outline">Outline</button>
+      <button class="btn btn-ghost">Ghost</button>
+      <button class="btn btn-destructive">Delete</button>
+    </div>
+    <div class="row">
+      <div class="card">
+        <div style="font-weight:600;font-size:14px">Card title</div>
+        <div style="color:hsl(var(--muted-foreground));font-size:12px;margin-top:4px">Supporting description text.</div>
+        <span class="badge" style="background:hsl(var(--accent));color:hsl(var(--accent-foreground));margin-top:12px">Active</span>
+        <span class="badge" style="background:hsl(var(--secondary));color:hsl(var(--secondary-foreground))">Draft</span>
+        <input class="input" placeholder="Input field" />
+      </div>
+      <div>
+        <div style="font-size:12px;color:hsl(var(--muted-foreground))">Radius scale (--radius: 0.5rem)</div>
+        <div class="radii">
+          <div style="border-radius:calc(var(--radius) - 4px)">sm</div>
+          <div style="border-radius:calc(var(--radius) - 2px)">md</div>
+          <div style="border-radius:var(--radius)">lg</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel dark" id="darkPanel">
+    <h2>Dark theme</h2>
+    <div class="grid" id="darkGrid"></div>
+    <div class="row">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-accent">Accent CTA</button>
+      <button class="btn btn-outline">Outline</button>
+      <button class="btn btn-destructive">Delete</button>
+    </div>
+  </div>
+
+<script>
+  const swatches=[
+    ['Background','--background','--foreground'],
+    ['Foreground','--foreground','--background'],
+    ['Primary (navy)','--primary','--primary-foreground'],
+    ['Accent (green)','--accent','--accent-foreground'],
+    ['Secondary','--secondary','--secondary-foreground'],
+    ['Muted','--muted','--muted-foreground'],
+    ['Destructive','--destructive','--destructive-foreground'],
+    ['Card','--card','--card-foreground'],
+    ['Border','--border','--foreground'],
+    ['Ring','--ring','--background'],
+  ];
+  function fill(id){
+    const el=document.getElementById(id);
+    el.innerHTML=swatches.map(([n,v,fg])=>
+      `<div class="sw"><div class="chip" style="background:hsl(var(${v}));color:hsl(var(${fg}))">${n}</div><div class="meta">${v}</div></div>`
+    ).join('');
+  }
+  fill('lightGrid'); fill('darkGrid');
+</script>
+</body>
+</html>
