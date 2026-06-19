@@ -1,0 +1,16 @@
+{
+  "pkg": "@deblaca/ui",
+  "shape": "storybook",
+  "storybookStatic": ".design-sync/sb-reference",
+  "storybookConfigDir": ".storybook",
+  "buildCmd": "npm run build",
+  "titleMap": {
+    "Toast(Sonner)": "Toaster",
+    "Tokens": null
+  },
+  "overrides": {
+    "Alert": { "cardMode": "column" }
+  },
+  "readmeHeader": ".design-sync/conventions.md",
+  "projectId": "32da5345-7d88-4618-abc1-2f86fdd4bdff"
+}

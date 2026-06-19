@@ -3,6 +3,15 @@ dist
 storybook-static
 .preview/_udd*
 .preview/**/_server.log
+
+# design-sync working artifacts (durable set under .design-sync/ is committed)
+.design-sync/_*
+.design-sync/sb-reference/
+.design-sync/learnings/
+.design-sync/.cache/
+.design-sync/node_modules
+.ds-sync/
+ds-bundle/
 *.log
 .DS_Store
 .env
