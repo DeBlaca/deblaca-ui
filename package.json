@@ -28,8 +28,26 @@
     "build:css": "tailwindcss -i ./src/styles/globals.css -o ./dist/styles.css --minify",
     "typecheck": "tsc --noEmit",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "prepublishOnly": "npm run build"
   },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeBlaca/deblaca-ui.git"
+  },
+  "homepage": "https://github.com/DeBlaca/deblaca-ui#readme",
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "design-system",
+    "tailwind",
+    "radix",
+    "deblaca"
+  ],
   "peerDependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
