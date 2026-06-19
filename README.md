@@ -60,8 +60,16 @@ Token reference (override any of these): `--background`, `--foreground`, `--card
 
 ## Components (v1)
 
-`Button` · `Input` · `Textarea` · `Label` · `Card` (+ Header/Title/Description/Content/Footer)
-· `Badge` · `Checkbox` · `Switch` · `Select` · `Dialog`. Plus the `cn()` class-merge helper.
+**Primitives:** `Button` · `Input` · `Textarea` · `Label` · `Badge` · `Checkbox` · `Switch`
+· `Separator` · `Avatar`
+
+**Composite / overlay:** `Card` (+ Header/Title/Description/Content/Footer) · `Select` · `Dialog`
+· `Tabs` · `DropdownMenu` · `Tooltip` · `Table` · `Alert` · `Toaster`/`toast` (Sonner)
+
+Plus the `cn()` class-merge helper. 18 components in total.
+
+`Tooltip` needs a `TooltipProvider` ancestor; `Toaster` should be rendered once near your app root,
+then call `toast()` anywhere.
 
 ## Development
 

@@ -27,7 +27,7 @@ export default defineConfig({
         /^react($|\/)/.test(id) ||
         /^react-dom($|\/)/.test(id) ||
         /^@radix-ui\//.test(id) ||
-        ['class-variance-authority', 'clsx', 'tailwind-merge', 'lucide-react'].some(
+        ['class-variance-authority', 'clsx', 'tailwind-merge', 'lucide-react', 'sonner'].some(
           (d) => id === d || id.startsWith(d + '/'),
         ),
       output: {

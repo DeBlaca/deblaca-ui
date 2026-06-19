@@ -21,6 +21,22 @@ import {
   SelectValue,
   SelectContent,
   SelectItem,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  Avatar,
+  AvatarFallback,
+  Separator,
 } from '../../dist/index.js'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -82,6 +98,65 @@ function App() {
           <Switch id="s1" defaultChecked />
           <Label htmlFor="s1">On</Label>
         </div>
+      </Section>
+
+      <Section title="Tabs">
+        <Tabs defaultValue="overview" style={{ width: 420 }}>
+          <TabsList>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger value="settings">Settings</TabsTrigger>
+          </TabsList>
+          <TabsContent value="overview" style={{ fontSize: 13, color: '#64748b' }}>
+            Your storefront at a glance.
+          </TabsContent>
+        </Tabs>
+      </Section>
+
+      <Section title="Alerts">
+        <Alert style={{ width: 320 }}>
+          <AlertTitle>Heads up</AlertTitle>
+          <AlertDescription>Add components from the dashboard.</AlertDescription>
+        </Alert>
+        <Alert variant="destructive" style={{ width: 320 }}>
+          <AlertTitle>Payment failed</AlertTitle>
+          <AlertDescription>Your card was declined.</AlertDescription>
+        </Alert>
+      </Section>
+
+      <Section title="Avatar / Separator">
+        <Avatar><AvatarFallback>TB</AvatarFallback></Avatar>
+        <div style={{ display: 'flex', height: 20, alignItems: 'center', gap: 12, fontSize: 13 }}>
+          <span>Docs</span>
+          <Separator orientation="vertical" />
+          <span>Source</span>
+          <Separator orientation="vertical" />
+          <span>Storybook</span>
+        </div>
+      </Section>
+
+      <Section title="Table">
+        <Table style={{ width: 520 }}>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Deal</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead style={{ textAlign: 'right' }}>Redemptions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell style={{ fontWeight: 500 }}>2-for-1 Tuesdays</TableCell>
+              <TableCell><Badge variant="accent">Active</Badge></TableCell>
+              <TableCell style={{ textAlign: 'right' }}>142</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell style={{ fontWeight: 500 }}>Weekend special</TableCell>
+              <TableCell><Badge variant="destructive">Expired</Badge></TableCell>
+              <TableCell style={{ textAlign: 'right' }}>318</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
       </Section>
 
       <Section title="Card">
