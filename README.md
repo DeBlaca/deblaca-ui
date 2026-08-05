@@ -77,14 +77,21 @@ then call `toast()` anywhere.
 npm install
 npm run storybook       # component explorer at http://localhost:6006
 npm run typecheck       # tsc --noEmit
+npm run test            # run the unit/interaction test suite (Vitest)
+npm run test:watch      # tests in watch mode
+npm run test:coverage   # tests + coverage report (text + html + lcov)
 npm run build           # ESM + CJS + types (dist/index.*) and dist/styles.css
 npm run build-storybook # static Storybook
 ```
 
-Each component lives in `src/components/<name>/` with its implementation and a `.stories.tsx`.
+Each component lives in `src/components/<name>/` with its implementation, a `.stories.tsx`
+(visual reference), and a `.test.tsx` (behaviour + accessibility). Tests run on
+Vitest + React Testing Library in a jsdom environment, with `vitest-axe` smoke checks
+for accessibility. Shared test setup lives in `src/test/`. CI (`.github/workflows/ci.yml`)
+runs typecheck, tests with coverage, and the build on every PR to `master`.
 
 ## Stack
 
 React 18 · TypeScript 5 · Tailwind 3.4 · Radix UI · class-variance-authority · Vite (library
-build) · Storybook 8. This repo is structured so it can be synced to Claude Design (claude.ai/design)
+build) · Vitest + React Testing Library (tests) · Storybook 8. This repo is structured so it can be synced to Claude Design (claude.ai/design)
 via the design-sync skill, making the design agent build with DeBlaca's real components.
